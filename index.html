@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小程插件中心 · XShell 可选本地能力</title>
+<meta name="description" content="小程插件中心：XShell 的可选本地服务，例如云匣的存储后端。插件由你下载、校验、运行，壳只负责开关与转发。">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="canonical" href="https://plugins.xiaochengxu.dev/">
+<link rel="icon" href="./assets/icon.png" sizes="192x192">
+<meta property="og:url" content="https://plugins.xiaochengxu.dev/">
+<meta property="og:title" content="小程插件中心">
+<meta property="og:description" content="XShell 的可选本地能力：下载、校验、运行。">
+<link rel="stylesheet" href="./assets/app.css">
+<script>(function(){try{var t=localStorage.getItem("xcx-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+</head>
+<body>
+<header class="top"><div class="wrap top-inner">
+  <a class="brand" href="./"><img src="./assets/icon.png" alt="" width="28" height="28"><span>小程 <b>插件中心</b></span></a>
+  <div class="header-actions"><nav class="nav"><a href="https://www.xiaochengxu.dev/">应用中心</a><a href="https://xshell.xiaochengxu.dev/">XShell</a><a href="https://github.com/xiaochengxu-dev" rel="noopener">GitHub</a></nav><button class="theme-btn" id="theme-toggle" type="button" aria-label="切换明暗主题">◐</button></div>
+</div></header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">XShell 插件</p>
+      <h1>把可选的本地能力，<br><span class="grad">交给壳来开关。</span></h1>
+      <p class="lede">插件是独立的本机服务：你下载、校验、运行；XShell 负责在用户确认后启动、停止，并把固定逻辑地址转发过去。插件不打包进应用，也不进壳。</p>
+      <div class="cta"><a class="btn primary" href="#plugins">浏览插件</a><a class="btn ghost" href="https://www.xiaochengxu.dev/apps/netdisk/">云匣 XDrive</a></div>
+    </div>
+  </section>
+
+  <section id="plugins" class="wrap apps">
+    <div class="section-head"><div><h2>插件列表</h2><p class="muted">当前只有一个存储后端插件；更多能力按需增加。</p></div></div>
+    <div class="grid">
+      <article class="card">
+        <div class="card-top">
+          <img class="card-icon" src="https://www.xiaochengxu.dev/assets/icons/netdisk.png" alt="" width="56" height="56">
+          <div><h3>XDrive Server</h3><p class="tag">云匣的存储后端 · Go 单二进制</p></div>
+        </div>
+        <p class="desc">支持本地磁盘、SeaweedFS、腾讯云 COS（S3 兼容）。独立 HTTP 服务，运行在你自己的机器上。</p>
+        <div class="tags"><span>存储</span><span>COS</span><span>SeaweedFS</span><span>MIT</span></div>
+        <div class="card-actions">
+          <a class="btn primary" href="./plugins/xdrive-server/">详情 / 下载</a>
+          <a class="btn ghost" href="https://github.com/xiaochengxu-dev/netdisk" rel="noopener">源码</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap how">
+    <h2>插件怎么工作</h2>
+    <ol class="steps">
+      <li><span>01</span><div><b>下载</b><p>从本页下载对应平台二进制，核对 SHA256。</p></div></li>
+      <li><span>02</span><div><b>运行</b><p>准备 config.json，在本机启动；只监听回环地址。</p></div></li>
+      <li><span>03</span><div><b>接入</b><p>后续通过 XShell <code>svc.*</code> 确认并启动；当前先独立运行。</p></div></li>
+    </ol>
+  </section>
+
+  <section class="wrap notice">
+    <div><h2>插件是可选、可撤销的</h2><p>插件不是应用的一部分，也不由应用静默安装。你决定下载哪个、运行哪个；凭据只留在本机配置里。</p></div>
+    <a class="btn ghost" href="https://www.xiaochengxu.dev/privacy/">隐私说明</a>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap foot-inner">
+  <span>© 2026 小程 · plugins.xiaochengxu.dev</span>
+  <span class="foot-links"><a href="https://github.com/xiaochengxu-dev" rel="noopener">开源 · MIT</a><a href="https://www.xiaochengxu.dev/license/">许可</a><a href="https://www.xiaochengxu.dev/terms/">用户协议</a><a href="https://www.xiaochengxu.dev/privacy/">隐私</a></span>
+</div></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="./assets/detail.js"></script>
+</body>
+</html>

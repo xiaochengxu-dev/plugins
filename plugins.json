@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-02T14:00:00Z",
+  "plugins": [
+    {
+      "id": "xdrive-server",
+      "name": "XDrive Server",
+      "version": "0.1.0",
+      "description": "云匣 XDrive 的可选 Go 服务端；支持本地磁盘、SeaweedFS、腾讯云 COS（S3 兼容）。",
+      "capabilities": ["storage.local", "storage.seaweedfs", "storage.cos"],
+      "status": "standalone",
+      "license": "MIT",
+      "repo": "https://github.com/xiaochengxu-dev/netdisk",
+      "homepage": "https://plugins.xiaochengxu.dev/plugins/xdrive-server/",
+      "downloads": {
+        "windows-amd64": {
+          "url": "https://github.com/xiaochengxu-dev/netdisk/releases/download/plugin-v0.1.0/xdrive-server-windows-amd64.exe",
+          "sha256": "5bb063633fcd26b4f794204de4664efe5baac17163a96422c94af715b1dd2bae",
+          "size": 9796096
+        },
+        "linux-amd64": {
+          "url": "https://github.com/xiaochengxu-dev/netdisk/releases/download/plugin-v0.1.0/xdrive-server-linux-amd64",
+          "sha256": "c97b1368896f8826cfeeb619eb9aaf195b788d81555cca563dcb83f58027e246",
+          "size": 9502904
+        }
+      }
+    }
+  ]
+}
