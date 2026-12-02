@@ -25,8 +25,7 @@
   }
   var themeBtn = document.getElementById("theme-toggle");
   function currentTheme() {
-    return document.documentElement.dataset.theme ||
-      (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    return document.documentElement.dataset.theme || "dark";
   }
   function applyTheme(t) {
     document.documentElement.dataset.theme = t;

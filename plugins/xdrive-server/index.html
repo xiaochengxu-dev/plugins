@@ -3,90 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>XDrive Server 插件 · 小程插件中心</title>
-<meta name="description" content="云匣 XDrive 的可选 Go 服务端插件：本地磁盘 / SeaweedFS / 腾讯云 COS，Windows 与 Linux 二进制。">
+<title>XDrive Server 鎻掍欢 路 灏忕▼鎻掍欢涓績</title>
+<meta name="description" content="浜戝專 XDrive 鐨勫彲閫?Go 鏈嶅姟绔彃浠讹細鏈湴纾佺洏 / SeaweedFS / 鑵捐浜?COS锛學indows 涓?Linux 浜岃繘鍒躲€?>
 <meta name="theme-color" content="#0B0C0E">
 <link rel="canonical" href="https://plugins.xiaochengxu.dev/plugins/xdrive-server/">
 <link rel="icon" href="../../assets/icon.png" sizes="192x192">
 <meta property="og:url" content="https://plugins.xiaochengxu.dev/plugins/xdrive-server/">
-<meta property="og:title" content="XDrive Server 插件">
-<meta property="og:description" content="云匣的可选存储后端：本地、SeaweedFS、腾讯云 COS。">
+<meta property="og:title" content="XDrive Server 鎻掍欢">
+<meta property="og:description" content="浜戝專鐨勫彲閫夊瓨鍌ㄥ悗绔細鏈湴銆丼eaweedFS銆佽吘璁簯 COS銆?>
 <link rel="stylesheet" href="../../assets/app.css">
 <script>(function(){try{var t=localStorage.getItem("xcx-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 </head>
 <body>
 <header class="top"><div class="wrap top-inner">
-  <a class="brand" href="../../"><img src="../../assets/icon.png" alt="" width="28" height="28"><span>小程 <b>插件中心</b></span></a>
-  <div class="header-actions"><nav class="nav"><a href="https://www.xiaochengxu.dev/">应用中心</a><a href="https://xshell.xiaochengxu.dev/">XShell</a><a href="https://github.com/xiaochengxu-dev" rel="noopener">GitHub</a></nav><button class="theme-btn" id="theme-toggle" type="button" aria-label="切换明暗主题">◐</button></div>
+  <a class="brand" href="../../"><img src="../../assets/icon.png" alt="" width="28" height="28"><span>灏忕▼ <b>鎻掍欢涓績</b></span></a>
+  <div class="header-actions"><nav class="nav"><a href="https://www.xiaochengxu.dev/">搴旂敤涓績</a><a href="https://xshell.xiaochengxu.dev/">XShell</a><a href="https://github.com/xiaochengxu-dev" rel="noopener">GitHub</a></nav><button class="theme-btn" id="theme-toggle" type="button" aria-label="鍒囨崲鏄庢殫涓婚">鈼?/button></div>
 </div></header>
 
 <main class="wrap detail-page">
-  <a class="back" href="../../">← 插件列表</a>
+  <a class="back" href="../../">鈫?鎻掍欢鍒楄〃</a>
   <div class="detail-hero">
     <img class="app-icon-lg" src="../../assets/xdrive.png" alt="" width="96" height="96">
     <div>
-      <p class="tagline">存储后端 · 独立服务</p>
+      <p class="tagline">瀛樺偍鍚庣 路 鐙珛鏈嶅姟</p>
       <h1>XDrive Server</h1>
-      <p class="lede">云匣 XDrive 的可选 Go 服务端。单二进制、纯 stdlib；存储支持本地磁盘、SeaweedFS 与腾讯云 COS（S3 兼容）。</p>
+      <p class="lede">浜戝專 XDrive 鐨勫彲閫?Go 鏈嶅姟绔€傚崟浜岃繘鍒躲€佺函 stdlib锛涘瓨鍌ㄦ敮鎸佹湰鍦扮鐩樸€丼eaweedFS 涓庤吘璁簯 COS锛圫3 鍏煎锛夈€?/p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/xiaochengxu-dev/netdisk/releases/download/plugin-v0.1.0/xdrive-server-windows-amd64.exe">下载 Windows x64</a>
-        <a class="btn ghost" href="https://github.com/xiaochengxu-dev/netdisk/releases/download/plugin-v0.1.0/xdrive-server-linux-amd64">下载 Linux x64</a>
+        <a class="btn primary" href="https://plugins.xiaochengxu.dev/artifacts/xdrive-server/0.1.0/xdrive-server-windows-amd64.zip">涓嬭浇 Windows x64</a>
+        <a class="btn ghost" href="https://plugins.xiaochengxu.dev/artifacts/xdrive-server/0.1.0/xdrive-server-linux-amd64.tar.gz">涓嬭浇 Linux x64</a>
       </div>
     </div>
   </div>
 
   <div class="two-col">
     <section class="prose">
-      <h2>能力</h2>
+      <h2>鑳藉姏</h2>
       <ul>
-        <li><b>local</b>：直接读写本机目录。</li>
-        <li><b>SeaweedFS</b>：S3 网关，path-style。</li>
-        <li><b>腾讯云 COS</b>：S3 兼容口，virtual-host 风格。</li>
-        <li>登录、目录、上传、预览、分享、回收站等 API 都在这个服务里。</li>
+        <li><b>local</b>锛氱洿鎺ヨ鍐欐湰鏈虹洰褰曘€?/li>
+        <li><b>SeaweedFS</b>锛歋3 缃戝叧锛宲ath-style銆?/li>
+        <li><b>鑵捐浜?COS</b>锛歋3 鍏煎鍙ｏ紝virtual-host 椋庢牸銆?/li>
+        <li>鐧诲綍銆佺洰褰曘€佷笂浼犮€侀瑙堛€佸垎浜€佸洖鏀剁珯绛?API 閮藉湪杩欎釜鏈嶅姟閲屻€?/li>
       </ul>
 
-      <h2>怎么运行</h2>
-      <pre style="white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--muted);font-size:13px"># 准备 config.json 后：
+      <h2>鎬庝箞杩愯</h2>
+      <pre style="white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--muted);font-size:13px"># 鍑嗗 config.json 鍚庯細
 xdrive-server-windows-amd64.exe -config config.json -addr 127.0.0.1:13002
 
-# 只监听回环；不要直接暴露到公网。</pre>
+# 鍙洃鍚洖鐜紱涓嶈鐩存帴鏆撮湶鍒板叕缃戙€?/pre>
 
-      <h2>配置示例（local）</h2>
+      <h2>閰嶇疆绀轰緥锛坙ocal锛?/h2>
       <pre style="white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--muted);font-size:13px">{
   "addr": "127.0.0.1:13002",
   "driver": "local",
   "local": { "root": "D:/XDriveData" },
   "auth": {
-    "password_sha256": "&lt;sha256(你的密码)&gt;",
-    "session_secret": "&lt;32 字节随机串&gt;",
+    "password_sha256": "&lt;sha256(浣犵殑瀵嗙爜)&gt;",
+    "session_secret": "&lt;32 瀛楄妭闅忔満涓?gt;",
     "session_ttl_hours": 720
   },
   "state": { "dir": "" }
 }</pre>
-      <p class="muted">COS/SeaweedFS 只需把顶层 <code>driver</code> 改为 <code>cos</code> / <code>seaweedfs</code>，并在 <code>s3</code> 段填 endpoint/region/bucket/AK/SK。凭据只放在本机。</p>
+      <p class="muted">COS/SeaweedFS 鍙渶鎶婇《灞?<code>driver</code> 鏀逛负 <code>cos</code> / <code>seaweedfs</code>锛屽苟鍦?<code>s3</code> 娈靛～ endpoint/region/bucket/AK/SK銆傚嚟鎹彧鏀惧湪鏈満銆?/p>
 
-      <h2>和 XShell 的关系</h2>
-      <p>目前是<b>独立服务</b>：你手动运行，云匣前端通过同源 <code>/api</code> 访问。后续计划接入 XShell <code>svc.*</code>：由壳在用户确认后启动、停止，并把 <code>svc.localhost/&lt;id&gt;</code> 转发到动态端口。</p>
-      <p class="muted">这意味着现在还没有“一键装插件”；本页提供的是可下载、可校验的二进制和配置说明。</p>
+      <h2>鍜?XShell 鐨勫叧绯?/h2>
+      <p>鐩墠鏄?b>鐙珛鏈嶅姟</b>锛氫綘鎵嬪姩杩愯锛屼簯鍖ｅ墠绔€氳繃鍚屾簮 <code>/api</code> 璁块棶銆傚悗缁鍒掓帴鍏?XShell <code>svc.*</code>锛氱敱澹冲湪鐢ㄦ埛纭鍚庡惎鍔ㄣ€佸仠姝紝骞舵妸 <code>svc.localhost/&lt;id&gt;</code> 杞彂鍒板姩鎬佺鍙ｃ€?/p>
+      <p class="muted">杩欐剰鍛崇潃鐜板湪杩樻病鏈夆€滀竴閿鎻掍欢鈥濓紱鏈〉鎻愪緵鐨勬槸鍙笅杞姐€佸彲鏍￠獙鐨勪簩杩涘埗鍜岄厤缃鏄庛€?/p>
     </section>
 
     <aside class="info-card">
-      <h2>下载与校验</h2>
+      <h2>涓嬭浇涓庢牎楠?/h2>
       <dl class="kv">
-        <div><dt>版本</dt><dd>0.1.0</dd></div>
-        <div><dt>Windows</dt><dd><a href="https://github.com/xiaochengxu-dev/netdisk/releases/download/plugin-v0.1.0/xdrive-server-windows-amd64.exe">xdrive-server-windows-amd64.exe</a><br><code style="font-size:11px">5bb06363…b1dd2bae</code> · 9.8 MB</dd></div>
-        <div><dt>Linux</dt><dd><a href="https://github.com/xiaochengxu-dev/netdisk/releases/download/plugin-v0.1.0/xdrive-server-linux-amd64">xdrive-server-linux-amd64</a><br><code style="font-size:11px">c97b1368…8027e246</code> · 9.5 MB</dd></div>
-        <div><dt>源码</dt><dd><a href="https://github.com/xiaochengxu-dev/netdisk" rel="noopener">xiaochengxu-dev/netdisk</a></dd></div>
-        <div><dt>许可</dt><dd>MIT · <a href="https://www.xiaochengxu.dev/license/">查看</a></dd></div>
+        <div><dt>鐗堟湰</dt><dd>0.1.0</dd></div>
+        <div><dt>Windows</dt><dd><a href="https://plugins.xiaochengxu.dev/artifacts/xdrive-server/0.1.0/xdrive-server-windows-amd64.zip">xdrive-server-windows-amd64.zip</a><br><code style="font-size:11px">3852cf8b鈥?7ab388</code> 路 3.8 MB锛坺ip锛?/dd></div>
+        <div><dt>Linux</dt><dd><a href="https://plugins.xiaochengxu.dev/artifacts/xdrive-server/0.1.0/xdrive-server-linux-amd64.tar.gz">xdrive-server-linux-amd64.tar.gz</a><br><code style="font-size:11px">bd6af939鈥7e479</code> 路 3.7 MB锛坱ar.gz锛?/dd></div>
+        <div><dt>婧愮爜</dt><dd><a href="https://github.com/xiaochengxu-dev/netdisk" rel="noopener">xiaochengxu-dev/netdisk</a></dd></div>
+        <div><dt>璁稿彲</dt><dd>MIT 路 <a href="https://www.xiaochengxu.dev/license/">鏌ョ湅</a></dd></div>
       </dl>
-      <p class="muted" style="font-size:12px;margin-top:14px">下载后请用 <code>sha256sum</code> / <code>Get-FileHash</code> 核对完整哈希（完整值见 GitHub Release）。</p>
+      <p class="muted" style="font-size:12px;margin-top:14px">棣欐腐闀滃儚浼樺厛锛堢害 1 Mbps锛?MB 鍘嬬缉鍖呯害 30 绉掞級锛汫itHub 澶囩敤锛?a href="https://github.com/xiaochengxu-dev/netdisk/releases/tag/plugin-v0.1.0" rel="noopener">release/plugin-v0.1.0</a>銆備笅杞藉悗璇风敤 <code>sha256sum</code> / <code>Get-FileHash</code> 鏍稿瀹屾暣鍝堝笇銆?/p>
     </aside>
   </div>
 </main>
 
 <footer class="foot"><div class="wrap foot-inner">
-  <span>© 2026 小程 · plugins.xiaochengxu.dev</span>
-  <span class="foot-links"><a href="https://github.com/xiaochengxu-dev" rel="noopener">开源 · MIT</a><a href="https://www.xiaochengxu.dev/license/">许可</a><a href="https://www.xiaochengxu.dev/terms/">用户协议</a><a href="https://www.xiaochengxu.dev/privacy/">隐私</a></span>
+  <span>漏 2026 灏忕▼ 路 plugins.xiaochengxu.dev</span>
+  <span class="foot-links"><a href="https://github.com/xiaochengxu-dev" rel="noopener">寮€婧?路 MIT</a><a href="https://www.xiaochengxu.dev/license/">璁稿彲</a><a href="https://www.xiaochengxu.dev/terms/">鐢ㄦ埛鍗忚</a><a href="https://www.xiaochengxu.dev/privacy/">闅愮</a></span>
 </div></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="../../assets/detail.js"></script>
