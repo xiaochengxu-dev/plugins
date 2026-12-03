@@ -61,8 +61,8 @@ xshell.exe plugin verify-catalog catalog.json
 
 - **外壳（顶栏 / 页脚 / 设计 token）是 www / plugins / xshell-web 三站共用的一套，但各仓各存一份 CSS 和
   手工 HTML**——改其中任何一样要**三仓同一次一起改**；根仓 `node tools/webapp-audit.mjs` 的 WEB-05 会比对
-  token / `.wrap` / 导航文案 / 页脚文案。本仓首页和 `plugins/<id>/index.html` 的页头页脚都是手写的，
-  新增插件详情页时整段照抄，别只改一半。
+  暗/明两套 token、`.wrap`、`.hero` 间距、页脚粘底、导航/页脚文案；抓不到 token 直接判红。
+  本仓首页和 `plugins/<id>/index.html` 的页头页脚都是手写的，新增插件详情页时整段照抄，别只改一半。
 - **二进制不入仓**：放 GitHub Release 或对象存储。香港出向约 1.1 Mbps，别让本仓扛二进制。
 - **按钮只有四个动词，等级由语义定，不由页面定**：`安装` = primary（每屏最多一个）；`打开` / `详情` / `源码` = ghost；
   `源码` 只出现在详情页，新标签外链自动带 ↗（CSS 的 `.btn[target="_blank"]::after`，不用手写箭头）。
