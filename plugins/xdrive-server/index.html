@@ -29,9 +29,11 @@
       <h1>XDrive Server</h1>
       <p class="lede">云匣 XDrive 的后端：单二进制、纯 stdlib；存储支持本地磁盘、SeaweedFS 与腾讯云 COS（S3 兼容）。
         它随网盘站点一起发布，由 XShell 按 manifest 下载、校验 sha256、确认后启动——不需要单独下载或手写配置。</p>
-      <div class="cta">
-        <a class="btn primary" href="https://netdisk.xiaochengxu.dev/">打开云匣（在 XShell 里安装）</a>
-        <a class="btn ghost" href="https://github.com/xiaochengxu-dev/netdisk" rel="noopener">源码</a>
+      <div class="detail-actions">
+        <button class="btn primary" type="button" data-install="https://netdisk.xiaochengxu.dev/manifest.webmanifest" data-xshell="xshell://install?url=https%3A%2F%2Fnetdisk.xiaochengxu.dev%2Fmanifest.webmanifest">安装云匣</button>
+        <a class="btn ghost" href="https://netdisk.xiaochengxu.dev/" target="_blank" rel="noopener">打开云匣</a>
+        <a class="btn ghost" href="https://github.com/xiaochengxu-dev/netdisk" target="_blank" rel="noopener">源码</a>
+        <button class="btn quiet" data-url="https://netdisk.xiaochengxu.dev/manifest.webmanifest">复制安装地址</button>
       </div>
     </div>
   </div>
@@ -68,7 +70,6 @@
         <div><dt>当前</dt><dd>随网盘站点构建（0.2.0）；sha256 写在 manifest 的 <code>x_shell.svc</code>，壳启动前校验</dd></div>
         <div><dt>历史包</dt><dd>0.1.1（Windows zip / Linux tar.gz）：<a href="https://plugins.xiaochengxu.dev/artifacts/xdrive-server/0.1.1/xdrive-server-windows-amd64.zip">win</a>
           / <a href="https://plugins.xiaochengxu.dev/artifacts/xdrive-server/0.1.1/xdrive-server-linux-amd64.tar.gz">linux</a>，仅作对照</dd></div>
-        <div><dt>源码</dt><dd><a href="https://github.com/xiaochengxu-dev/netdisk" rel="noopener">xiaochengxu-dev/netdisk</a></dd></div>
         <div><dt>许可</dt><dd>MIT · <a href="https://www.xiaochengxu.dev/licensing/">查看</a></dd></div>
       </dl>
       <p class="muted" style="font-size:12px;margin-top:14px">新安装不需要下载这里的历史包：在 XShell 里装网盘，壳会从
