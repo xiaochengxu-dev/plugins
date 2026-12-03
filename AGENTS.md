@@ -66,9 +66,9 @@ xshell.exe plugin verify-catalog catalog.json
 - **二进制不入仓**：放 GitHub Release 或对象存储。香港出向约 1.1 Mbps，别让本仓扛二进制。
 - **按钮只有四个动词，等级由语义定，不由页面定**：`安装` = primary（每屏最多一个）；`打开` / `详情` / `源码` = ghost；
   `源码` 只出现在详情页，新标签外链自动带 ↗（CSS 的 `.btn[target="_blank"]::after`，不用手写箭头）。
-  插件没有独立安装入口，卡片和详情页的「安装云匣 / 打开云匣」是**借用云匣应用的动作**，
-  深链指向 `netdisk.xiaochengxu.dev` 的 manifest——那是 `www/catalog.json` 里 netdisk 条目的副本，
-  换云匣域名/入口时要和 www 同一次改。`assets/detail.js` 用事件委托处理 `[data-install]`（先复制再唤起）
+  插件没有独立安装入口，卡片和详情页的「安装 / 打开」是**借用云匣应用的动作**（按钮字不写对象名，
+  上下文由卡片标题/描述交代），深链指向 `netdisk.xiaochengxu.dev` 的 manifest——那是
+  `www/catalog.json` 里 netdisk 条目的副本，换云匣域名/入口时要和 www 同一次改。`assets/detail.js` 用事件委托处理 `[data-install]`（先复制再唤起）
   与 `[data-url]`（复制安装地址），别改回按 id 绑。
 - 每个下载必须有 `sha256` 与 `size`，用户靠它对账。
 - 许可统一 MIT。
