@@ -25,7 +25,7 @@
     <div class="wrap">
       <p class="eyebrow">XShell 插件</p>
       <h1>把可选的本地能力，<br><span class="grad">交给壳来开关。</span></h1>
-      <p class="lede">插件是独立的本机服务：你下载、校验、运行；XShell 负责在用户确认后启动、停止，并把固定逻辑地址转发过去。插件不打包进应用，也不进壳。</p>
+      <p class="lede">插件是本机服务：可能随应用一起发布（由 XShell 按 manifest 下载、校验、启动），也可以独立分发。壳负责在用户确认后启动/停止，并把固定逻辑地址 <code>svc.localhost/&lt;id&gt;</code> 转发过去。插件不进壳的二进制。</p>
       <div class="cta"><a class="btn primary" href="#plugins">浏览插件</a><a class="btn ghost" href="https://www.xiaochengxu.dev/apps/netdisk/">云匣 XDrive</a></div>
     </div>
   </section>
@@ -36,12 +36,13 @@
       <article class="card">
         <div class="card-top">
           <img class="card-icon" src="./assets/xdrive.png" alt="" width="56" height="56">
-          <div><h3>XDrive Server</h3><p class="tag">云匣的存储后端 · Go 单二进制</p></div>
+          <div><h3>XDrive Server</h3><p class="tag">云匣的存储后端 · 随应用发布</p></div>
         </div>
-        <p class="desc">支持本地磁盘、SeaweedFS、腾讯云 COS（S3 兼容）。独立 HTTP 服务，运行在你自己的机器上。</p>
+        <p class="desc">支持本地磁盘、SeaweedFS、腾讯云 COS（S3 兼容）。随 <a href="https://netdisk.xiaochengxu.dev/">云匣</a> 站点发布，
+        由 XShell 下载、校验并托管；装网盘应用即可，不需要单独下载。</p>
         <div class="tags"><span>存储</span><span>COS</span><span>SeaweedFS</span><span>MIT</span></div>
         <div class="card-actions">
-          <a class="btn primary" href="./plugins/xdrive-server/">详情 / 下载</a>
+          <a class="btn primary" href="./plugins/xdrive-server/">详情</a>
           <a class="btn ghost" href="https://github.com/xiaochengxu-dev/netdisk" rel="noopener">源码</a>
         </div>
       </article>

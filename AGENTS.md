@@ -1,7 +1,7 @@
 # AGENTS.md · 小程插件中心
 
 > 打开本仓先读这一页。**公开仓库**：`git push main` = 发布到 <https://plugins.xiaochengxu.dev>
-> （流水线 `webhook/projects/plugins.sh`）。插件不是应用的组成部分：由用户自己下载、校验、运行。
+> （流水线 `webhook/projects/plugins.sh`）。插件可能是独立分发（用户下载/校验/运行），也可能随应用发布并由 XShell 托管（`xdrive-server` 就是后者）。
 
 ## 新增一个插件要同时改三处
 

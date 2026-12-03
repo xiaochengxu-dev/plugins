@@ -25,12 +25,13 @@
   <div class="detail-hero">
     <img class="app-icon-lg" src="../../assets/xdrive.png" alt="" width="96" height="96">
     <div>
-      <p class="tagline">存储后端 · 独立服务</p>
+      <p class="tagline">存储后端 · 随应用发布（XShell 托管）</p>
       <h1>XDrive Server</h1>
-      <p class="lede">云匣 XDrive 的可选 Go 服务端。单二进制、纯 stdlib；存储支持本地磁盘、SeaweedFS 与腾讯云 COS（S3 兼容）。</p>
+      <p class="lede">云匣 XDrive 的后端：单二进制、纯 stdlib；存储支持本地磁盘、SeaweedFS 与腾讯云 COS（S3 兼容）。
+        它随网盘站点一起发布，由 XShell 按 manifest 下载、校验 sha256、确认后启动——不需要单独下载或手写配置。</p>
       <div class="cta">
-        <a class="btn primary" href="https://plugins.xiaochengxu.dev/artifacts/xdrive-server/0.1.1/xdrive-server-windows-amd64.zip">下载 Windows x64</a>
-        <a class="btn ghost" href="https://plugins.xiaochengxu.dev/artifacts/xdrive-server/0.1.1/xdrive-server-linux-amd64.tar.gz">下载 Linux x64</a>
+        <a class="btn primary" href="https://netdisk.xiaochengxu.dev/">打开云匣（在 XShell 里安装）</a>
+        <a class="btn ghost" href="https://github.com/xiaochengxu-dev/netdisk" rel="noopener">源码</a>
       </div>
     </div>
   </div>
@@ -45,47 +46,33 @@
         <li>登录、目录、上传、预览、分享、回收站等 API 都在这个服务里。</li>
       </ul>
 
-      <h2>怎么运行</h2>
-      <pre style="white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--muted);font-size:13px"># 准备 config.json 后：
-xdrive-server-windows-amd64.exe -config config.json -web web -addr 127.0.0.1:13002
+      <h2>怎么装（推荐）</h2>
+      <ol>
+        <li>XShell 面板 → 安装应用 → <code>https://netdisk.xiaochengxu.dev/</code>；</li>
+        <li>批准 <code>svc.local</code>（会单独红字说明：允许在本机运行该应用声明的服务）；</li>
+        <li>登录页点「启用本机服务」：壳按网盘 manifest 的 <code>x_shell.svc</code> 声明下载这个二进制、
+            校验 sha256、显示完整命令行让你确认，然后启动（端口由壳分配，只绑 <code>127.0.0.1</code>）；</li>
+        <li>首启在页面设一次访问密码；数据在壳给的应用私有目录，关窗即停、开窗自动起。</li>
+      </ol>
+      <p class="muted">不需要记端口、不需要写 <code>config.json</code>。插件与前端同源发布在
+        <code>https://netdisk.xiaochengxu.dev/plugin/xdrive-server.exe</code>，manifest 里带 sha256。</p>
 
-# -web 指向前端目录（index.html 所在）：同一个进程既发 /api 又发前端，
-# 打开 http://127.0.0.1:13002/ 就是完整网盘（同源，不需要 CORS）。
-# 只监听回环；不要直接暴露到公网。</pre>
-
-      <h2>配置示例（local）</h2>
-      <pre style="white-space:pre-wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--muted);font-size:13px">{
-  "addr": "127.0.0.1:13002",
-  "driver": "local",
-  "local": { "root": "D:/XDriveData" },
-  "auth": {
-    "password_sha256": "&lt;sha256(你的密码)&gt;",
-    "session_secret": "&lt;32 字节随机串&gt;",
-    "session_ttl_hours": 720
-  },
-  "state": { "dir": "" }
-}</pre>
-      <p class="muted">COS/SeaweedFS 只需把顶层 <code>driver</code> 改为 <code>cos</code> / <code>seaweedfs</code>，并在 <code>s3</code> 段填 endpoint/region/bucket/AK/SK。凭据只放在本机。</p>
-
-      <h2>和 XShell / 云端页面 的关系</h2>
-      <p>插件是<b>独立服务</b>：你手动运行（或交给开机自启）。带 <code>-web</code> 时它自己就是完整应用，直接打开插件地址即可；
-        不带 <code>-web</code> 时只发 <code>/api</code>，可以让云匣前端（例如 <code>https://netdisk.xiaochengxu.dev</code> 的
-        「后端服务地址…」）指过来，但注意<b>浏览器的 https 页面不能访问本机 http</b>，所以更推荐插件自带前端。</p>
-      <p class="muted">跨源访问时服务端会放行本机来源（127.0.0.1 / localhost / [::1]，任意端口）；
-        其它源要在配置里加 <code>http.cors_origins</code>。CORS 不放宽鉴权，照样要密码与会话。
-        后续计划接入 XShell <code>svc.*</code>：由壳在用户确认后启动/停止，并把 <code>svc.localhost/&lt;id&gt;</code> 转发到动态端口。</p>
+      <h2>历史：独立包（0.1.1）</h2>
+      <p>0.1.x 是「手动运行 + config.json + <code>-web</code>」的老形态，仅作对照。
+        它不认 manifest 声明、没有 setup 向导，<b>不要</b>再按那套接新前端。</p>
     </section>
 
     <aside class="info-card">
-      <h2>下载与校验</h2>
+      <h2>版本与校验</h2>
       <dl class="kv">
-        <div><dt>版本</dt><dd>0.1.1</dd></div>
-        <div><dt>Windows</dt><dd><a href="https://plugins.xiaochengxu.dev/artifacts/xdrive-server/0.1.1/xdrive-server-windows-amd64.zip">xdrive-server-windows-amd64.zip</a><br><code style="font-size:11px">c214ff52…51ffbf6</code> · 3.8 MB（zip）</dd></div>
-        <div><dt>Linux</dt><dd><a href="https://plugins.xiaochengxu.dev/artifacts/xdrive-server/0.1.1/xdrive-server-linux-amd64.tar.gz">xdrive-server-linux-amd64.tar.gz</a><br><code style="font-size:11px">011f28d4…afd350</code> · 3.7 MB（tar.gz）</dd></div>
+        <div><dt>当前</dt><dd>随网盘站点构建（0.2.0）；sha256 写在 manifest 的 <code>x_shell.svc</code>，壳启动前校验</dd></div>
+        <div><dt>历史包</dt><dd>0.1.1（Windows zip / Linux tar.gz）：<a href="https://plugins.xiaochengxu.dev/artifacts/xdrive-server/0.1.1/xdrive-server-windows-amd64.zip">win</a>
+          / <a href="https://plugins.xiaochengxu.dev/artifacts/xdrive-server/0.1.1/xdrive-server-linux-amd64.tar.gz">linux</a>，仅作对照</dd></div>
         <div><dt>源码</dt><dd><a href="https://github.com/xiaochengxu-dev/netdisk" rel="noopener">xiaochengxu-dev/netdisk</a></dd></div>
         <div><dt>许可</dt><dd>MIT · <a href="https://www.xiaochengxu.dev/licensing/">查看</a></dd></div>
       </dl>
-      <p class="muted" style="font-size:12px;margin-top:14px">香港镜像优先（约 1 Mbps，4MB 压缩包约 30 秒）；GitHub 备用：<a href="https://github.com/xiaochengxu-dev/netdisk/releases/tag/plugin-v0.1.1" rel="noopener">release/plugin-v0.1.1</a>。下载后请用 <code>sha256sum</code> / <code>Get-FileHash</code> 核对完整哈希。</p>
+      <p class="muted" style="font-size:12px;margin-top:14px">新安装不需要下载这里的历史包：在 XShell 里装网盘，壳会从
+        <code>netdisk.xiaochengxu.dev/plugin/</code> 取当前版本并校验 sha256。</p>
     </aside>
   </div>
 </main>

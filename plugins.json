@@ -1,37 +1,38 @@
 {
-  "schemaVersion": 1,
-  "updatedAt": "2026-12-02T15:02:00Z",
-  "plugins": [
-    {
-      "id": "xdrive-server",
-      "name": "XDrive Server",
-      "version": "0.1.1",
-      "description": "云匣 XDrive 的可选 Go 服务端；支持本地磁盘、SeaweedFS、腾讯云 COS（S3 兼容）。",
-      "capabilities": [
-        "storage.local",
-        "storage.seaweedfs",
-        "storage.cos"
-      ],
-      "status": "standalone",
-      "license": "MIT",
-      "repo": "https://github.com/xiaochengxu-dev/netdisk",
-      "homepage": "https://plugins.xiaochengxu.dev/plugins/xdrive-server/",
-      "downloads": {
-        "windows-amd64": {
-          "url": "https://plugins.xiaochengxu.dev/artifacts/xdrive-server/0.1.1/xdrive-server-windows-amd64.zip",
-          "format": "zip",
-          "sha256": "c214ff52fb98dbecb3683a050e5d4b37031c6db040dedaaf515a6a8f5d1ffbf6",
-          "size": 4053223,
-          "mirror": "https://github.com/xiaochengxu-dev/netdisk/releases/download/plugin-v0.1.1/xdrive-server-windows-amd64.zip"
-        },
-        "linux-amd64": {
-          "url": "https://plugins.xiaochengxu.dev/artifacts/xdrive-server/0.1.1/xdrive-server-linux-amd64.tar.gz",
-          "format": "tar.gz",
-          "sha256": "011f28d4682f8353a6d5dafb92c3203fee275630d8cc86d6173ef9c634afd350",
-          "size": 3955234,
-          "mirror": "https://github.com/xiaochengxu-dev/netdisk/releases/download/plugin-v0.1.1/xdrive-server-linux-amd64.tar.gz"
-        }
-      }
-    }
-  ]
+    "schemaVersion":  1,
+    "updatedAt":  "2026-12-03T06:20:00Z",
+    "plugins":  [
+                    {
+                        "id":  "xdrive-server",
+                        "name":  "XDrive Server",
+                        "version":  "0.2.0",
+                        "description":  "云匣 XDrive 的后端（随应用发布，由 XShell 下载/校验/托管）；支持本地磁盘、SeaweedFS、腾讯云 COS。",
+                        "capabilities":  [
+                                             "storage.local",
+                                             "storage.seaweedfs",
+                                             "storage.cos"
+                                         ],
+                        "status":  "bundled",
+                        "license":  "MIT",
+                        "repo":  "https://github.com/xiaochengxu-dev/netdisk",
+                        "homepage":  "https://plugins.xiaochengxu.dev/plugins/xdrive-server/",
+                        "downloads":  {
+                                          "windows-amd64":  {
+                                                                "url":  "https://plugins.xiaochengxu.dev/artifacts/xdrive-server/0.1.1/xdrive-server-windows-amd64.zip",
+                                                                "format":  "zip",
+                                                                "sha256":  "c214ff52fb98dbecb3683a050e5d4b37031c6db040dedaaf515a6a8f5d1ffbf6",
+                                                                "size":  4053223,
+                                                                "mirror":  "https://github.com/xiaochengxu-dev/netdisk/releases/download/plugin-v0.1.1/xdrive-server-windows-amd64.zip"
+                                                            },
+                                          "linux-amd64":  {
+                                                              "url":  "https://plugins.xiaochengxu.dev/artifacts/xdrive-server/0.1.1/xdrive-server-linux-amd64.tar.gz",
+                                                              "format":  "tar.gz",
+                                                              "sha256":  "011f28d4682f8353a6d5dafb92c3203fee275630d8cc86d6173ef9c634afd350",
+                                                              "size":  3955234,
+                                                              "mirror":  "https://github.com/xiaochengxu-dev/netdisk/releases/download/plugin-v0.1.1/xdrive-server-linux-amd64.tar.gz"
+                                                          }
+                                      },
+                        "bundledWith":  "https://netdisk.xiaochengxu.dev/"
+                    }
+                ]
 }
