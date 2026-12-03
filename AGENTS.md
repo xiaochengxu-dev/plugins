@@ -40,14 +40,17 @@ catalog.pub.json    公钥（可公开；用户在自己机器上 trust import �
 发布步骤（在 XShell 0.5+ 的机器上）：
 
 ```powershell
-xshell.exe plugin sign-catalog catalog.json --key $env:USERPROFILE\.xshell-keys\xcx-catalog.key.json
+# 私钥放在**本机、git 之外**的目录（路径因人而异，别写进本仓）
+$K = "<本机私钥目录>"
+xshell.exe plugin sign-catalog catalog.json --key "$K\xcx-catalog.key.json"
 xshell.exe plugin verify-catalog catalog.json
 ```
 
 **规则**：
 - 包必须是签过名的 `.xplugin`（未签名包壳会拒装）；`package.sha256` 必填；
 - 私钥只在发布机器上，**永不入仓**；`catalog.pub.json` 才入仓；
-- 改动 `catalog.json` 后必须重新签名，否则线上应用会因验签失败而拒绝目录。
+- 改动 `catalog.json` 后必须重新签名，否则线上应用会因验签失败而拒绝目录；
+- 本机私钥的备份 / 轮换 / 吊销步骤写在那台机器的私钥目录里（不进本仓）。
 
 ## 门禁（发布流水线第 2 步）
 
