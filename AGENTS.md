@@ -11,6 +11,44 @@
 
 少一处，线上就是「列表有、详情没有」或者「详情页无摘要」。
 
+## 插件目录 `catalog.json`（XShell ≥ 0.5 的应用内发现）
+
+应用（如音匣）通过 `pkg.catalog` 拉这个文件并验签，然后「一键安装」符合 `apps` 的条目。
+
+```
+catalog.json        入仓；顶层带 keyId（签名后写回）
+catalog.json.sig    detached Ed25519 签名（base64，对 catalog.json 原始字节）
+catalog.pub.json    公钥（可公开；用户在自己机器上 trust import 一次）
+```
+
+条目格式（`schemaVersion: 2`）：
+
+```jsonc
+{
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-03T00:00:00Z",
+  "keyId": "xcx-catalog",
+  "plugins": [{
+    "id": "foo", "name": "Foo", "version": "1.0.0", "scope": "shared",
+    "apps": { "any": true },     // 或 { "origins": ["https://music-player.xiaochengxu.dev"] }
+    "description": "一句话",
+    "package": { "url": "https://…/foo-1.0.0.xplugin", "sha256": "…", "size": 1234 }
+  }]
+}
+```
+
+发布步骤（在 XShell 0.5+ 的机器上）：
+
+```powershell
+xshell.exe plugin sign-catalog catalog.json --key $env:USERPROFILE\.xshell-keys\xcx-catalog.key.json
+xshell.exe plugin verify-catalog catalog.json
+```
+
+**规则**：
+- 包必须是签过名的 `.xplugin`（未签名包壳会拒装）；`package.sha256` 必填；
+- 私钥只在发布机器上，**永不入仓**；`catalog.pub.json` 才入仓；
+- 改动 `catalog.json` 后必须重新签名，否则线上应用会因验签失败而拒绝目录。
+
 ## 门禁（发布流水线第 2 步）
 
 必需文件存在 + `plugins.json` 是合法 JSON 且有 `plugins` 数组。线上自校验会 GET `/plugins.json`
